@@ -27,17 +27,6 @@ nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:36px}
 .hero{padding-top:clamp(36px,5vw,68px)}
 figure{margin:0}figcaption{margin-top:14px;font-size:16px;color:var(--soft)}figcaption b{color:var(--ink)}
-.stage{background:var(--pale);border-radius:20px;height:clamp(190px,24vw,290px);display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:0 6% 14%}
-.b{position:relative;flex:0 1 54px;aspect-ratio:1}
-.b em{position:absolute;inset:0;border-radius:50%;transform-origin:50% 100%;background:radial-gradient(circle at 34% 26%,#fff 0 5%,transparent 24%),var(--c);animation:hop 1.5s infinite}
-.b s{position:absolute;left:8%;right:8%;bottom:-11%;height:18%;border-radius:50%;background:#c9ccd3;animation:sh 1.5s infinite}
-.b:nth-child(1){--c:#e8453a;--d:0}.b:nth-child(2){--c:#f7b512;--d:1}.b:nth-child(3){--c:#1f9d55;--d:2}.b:nth-child(4){--c:#1757e6;--d:3}.b:nth-child(5){--c:#e8453a;--d:4}.b:nth-child(6){--c:#f7b512;--d:5}
-.busy .b *{animation-delay:calc(var(--d)*-.37s)}
-.calm .b *{animation-duration:7.2s;animation-delay:calc(var(--d)*1.2s - 7.2s)}.calm .b em{animation-name:hop1}.calm .b s{animation-name:sh1}
-@keyframes hop{0%,100%{transform:none}14%{transform:scale(1.18,.76)}28%{transform:translateY(-70%) scale(.88,1.16)}44%{transform:translateY(-125%)}62%{transform:translateY(0) scale(.92,1.1)}72%{transform:scale(1.22,.74)}86%{transform:scale(.95,1.06)}}
-@keyframes sh{0%,14%,62%,100%{transform:none}44%{transform:scale(.55)}}
-@keyframes hop1{0%,17%,100%{transform:none}2.4%{transform:scale(1.18,.76)}4.8%{transform:translateY(-70%) scale(.88,1.16)}7.4%{transform:translateY(-125%)}10.4%{transform:translateY(0) scale(.92,1.1)}12.2%{transform:scale(1.22,.74)}14.6%{transform:scale(.95,1.06)}}
-@keyframes sh1{0%,2.4%,10.4%,100%{transform:none}7.4%{transform:scale(.55)}}
 .facts{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);margin-top:28px}
 dl{margin:0}dl div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;font-weight:500}
 ol,ul{list-style:none;margin:0;padding:0}
@@ -55,7 +44,7 @@ mark{background:#ffe9a8;color:inherit;border-radius:4px;padding:1px 3px}
 .sub{margin-top:56px;font-size:24px}
 .beats{margin-top:22px}.beats li{display:grid;grid-template-columns:minmax(0,300px) 104px 1fr;gap:16px;align-items:center;padding:7px 0}
 .beats b{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}.beats i{position:relative;height:18px;background:var(--pale);border-radius:5px}.beats u{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--blue)}
-.video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff}.video>*{width:100%;height:100%;border:0;display:block}
+.video{border:1px solid var(--line);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff}.video>*{width:100%;height:100%;border:0;display:block}
 .video .slot{display:grid;place-content:center;text-align:center;border:2px dashed #a9aeb9;border-radius:16px;padding:12px;color:var(--soft)}.slot strong{font-size:clamp(20px,2.4vw,28px);color:var(--ink)}
 table{width:100%;border-collapse:collapse;margin-top:44px}th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid #d9dce2}thead th{font-size:19px}tbody th{width:20%;font-weight:600}td{width:40%}td:nth-child(2){color:var(--soft)}
 .tick li{padding:10px 0;border-top:1px solid #d9dce2}.two h3+ul{margin-top:14px}
@@ -65,7 +54,7 @@ footer{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding
 @media(max-width:760px){.two,.facts,.grid{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:1fr;gap:4px}.tl time{padding-left:30px}
 .beats li{grid-template-columns:1fr auto;gap:4px 12px}.beats i{grid-column:1/-1}
 thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid #d9dce2}tbody th,td{display:block;width:auto;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.busy .b:nth-child(odd) em{transform:translateY(-70%) scale(.9,1.14)}.busy .b:nth-child(2) em{transform:scale(1.2,.76)}.calm .b:nth-child(3) em{transform:translateY(-110%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -74,11 +63,10 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid #d9dc
 <section class="band hero" id="introduction"><div class="in">
 <h1>Two motion skills made the same icon video easier to follow</h1>
 <p class="lead">Muse AI animated six app icons from one brief, then did it again after two motion skills were installed. The bounce stayed. What changed was how many things moved at once.</p>
-<div class="two">
-<figure><div class="stage busy" aria-hidden="true"><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div></div><figcaption><b>Baseline.</b> Several icons often moved at once.</figcaption></figure>
-<figure><div class="stage calm" aria-hidden="true"><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div><div class="b"><s></s><em></em></div></div><figcaption><b>After.</b> Signature moves play one icon at a time.</figcaption></figure>
+<div class="two" id="videos">
+<figure><div class="video" id="baseline-video"><div class="slot"><strong>[Baseline Video]</strong><span>18 seconds, before the skills</span></div></div><figcaption><b>Baseline.</b> 18 seconds. Several icons often move at once.</figcaption></figure>
+<figure><div class="video" id="after-video"><div class="slot"><strong>[After Video]</strong><span>16 seconds, with both skills</span></div></div><figcaption><b>After.</b> 16 seconds. Signature moves play one icon at a time.</figcaption></figure>
 </div>
-<p class="src">This is a simplified illustration of the staging change. The videos themselves are in <a href="#comparison">Before vs after</a>.</p>
 <div class="facts"><div>
 <h2 style="font-size:28px">The experiment</h2>
 <p>The brief asked for a premium 15–20 second motion graphics video on pure white: lively, bouncy and squishy, with soft shadows and a gently moving camera. The supplied artwork had to stay exact.</p>
@@ -150,11 +138,7 @@ Make it feel delightful, premium, and fluid from start to finish.</pre></div>
 <p><b>Camera:</b> slow push-in, gentle pull-back, push-in on the squeeze, then settle to still.</p>
 </div></section>
 
-<section class="band pale" id="comparison"><div class="in"><h2>Before vs after</h2><p class="lead">Same brief, same icons, same rendering method.</p>
-<div class="two">
-<figure><div class="video" id="baseline-video"><div class="slot"><strong>[Baseline Video]</strong><span>18 seconds, before the skills</span></div></div><figcaption><b>Baseline.</b> Ends with six icons in a single row.</figcaption></figure>
-<figure><div class="video" id="after-video"><div class="slot"><strong>[After Video]</strong><span>16 seconds, with both skills</span></div></div><figcaption><b>After.</b> Ends with a larger three-by-two grid.</figcaption></figure>
-</div>
+<section class="band pale" id="comparison"><div class="in"><h2>Before vs after</h2><p class="lead">Same brief, same icons, same rendering method. <a href="#videos">Watch both videos</a>.</p>
 <table><thead><tr><th scope="col">What changed</th><th scope="col">Baseline</th><th scope="col">After</th></tr></thead><tbody><tr><th scope=row>Planning</th><td data-l="Baseline">Choreography designed during the build.</td><td data-l="After">Written six-part beat sheet, timed before rendering.</td></tr><tr><th scope=row>Staging</th><td data-l="Baseline">Several icons often moved at once. Orbit and weave phases were busy.</td><td data-l="After">One hero, pair entrances and one-at-a-time signature moves.</td></tr><tr><th scope=row>Anticipation</th><td data-l="Baseline">Present in places, such as the cluster squeeze, but not systematic.</td><td data-l="After">Deliberate beats: Gemini shrinks before blooming, the cluster squeezes before bursting.</td></tr><tr><th scope=row>Interaction</th><td data-l="Baseline">Icons crossed and wove through each other, with momentary messy overlaps.</td><td data-l="After">One pair at a time meets at center, squashes and springs back.</td></tr><tr><th scope=row>Duration</th><td data-l="Baseline">18 seconds.</td><td data-l="After">16 seconds, chosen up front and measured in the finished file.</td></tr><tr><th scope=row>Final composition</th><td data-l="Baseline">Six icons in a single row.</td><td data-l="After">A larger three-by-two grid, so each icon is easier to inspect.</td></tr><tr><th scope=row>Iteration</th><td data-l="Baseline">Preview frames checked once, one fix applied.</td><td data-l="After">Preview frames checked, choreography revised twice, delivered file frame-checked at every beat.</td></tr><tr><th scope=row>Documentation</th><td data-l="Baseline">Project notes and render script saved.</td><td data-l="After">Beat sheet, comparison notes and process summary saved with the videos.</td></tr></tbody></table>
 <div class="two" style="margin-top:56px"><div><h3 style="font-size:24px">What stayed the same</h3><ul class="tick"><li>The same six PNG files, checksum-identical</li><li>Pure white background, no text, no extra logos, no audio</li><li>1920 × 1080 at 60 frames per second</li><li>Squash-and-stretch, overshoot, wobble, soft shadows and gentle camera movement</li><li>Frame-by-frame rendering from the original artwork</li><li>Frame checks before delivery, made a formal step in the second run</li></ul></div>
 <div><h3 style="font-size:24px">What this does not prove</h3><ul class="tick"><li>This is one brief, one set of icons and one operator. It does not show that these skills improve every video.</li><li>Both skills were installed together, so their separate effects are unknown.</li><li>The baseline was already strong. The gains were in structure and clarity, not basic correctness.</li><li>Neither version used AI video generation, because exact artwork mattered more.</li></ul></div></div>
@@ -177,15 +161,15 @@ const BASELINE_VIDEO = "A Beautiful Nightmare icon motion video-v1.mp4";
 const AFTER_VIDEO    = "A Beautiful Nightmare icon motion V2 video.mp4";
 /* ============ You don't need to change anything below ============ */
 {
-const show=(id,src,title)=>{
+const show=(id,src,title,poster)=>{
   src=src.trim();if(!src)return;
   const yt=src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/),vm=src.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
   let el;
   if(yt||vm){el=document.createElement('iframe');el.src=yt?'https://www.youtube-nocookie.com/embed/'+yt[1]:'https://player.vimeo.com/video/'+vm[1]+(vm[2]?'?h='+vm[2]:'');el.allow='fullscreen; picture-in-picture; encrypted-media';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin'}
-  else{el=document.createElement('video');el.src=src;el.controls=el.muted=el.loop=el.playsInline=true;el.preload='metadata'}
+  else{el=document.createElement('video');el.src=src;el.controls=el.muted=el.loop=el.playsInline=true;el.preload='metadata';el.poster=poster;el.autoplay=!matchMedia('(prefers-reduced-motion:reduce)').matches}
   el.title=title;document.getElementById(id).replaceChildren(el);
 };
-show('baseline-video',BASELINE_VIDEO,'Baseline video');show('after-video',AFTER_VIDEO,'After video');
+show('baseline-video',BASELINE_VIDEO,'Baseline video','baseline-poster.jpg');show('after-video',AFTER_VIDEO,'After video','after-poster.jpg');
 for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{
   const p=document.getElementById(b.dataset.copy);
   try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected'}
